@@ -25,15 +25,15 @@ export default function InvitesPage() {
   }
 
   function inviteMessage(name: string, code: string) {
-    return `Oii, ${name}!
+    return `Boa noite, ${name}!
 
-É com muita alegria que queremos convidá-los para o *chá de bebê* de *Catarina* que acontecerá dia 28/11/2026 .
+Passando para lembrar que estamos a 15 dias do *chá de bebê* de *Catarina* e sua presença é muito importante para nós! Para nos ajudar com a organização, temos dois lembretes:
 
-Pedimos que confiram os detalhes e confirmem sua presença pelo link https://cha-de-bebe-drf.vercel.app/  usando o código
+1. Se ainda não confirmou a sua presença, use o código abaixo e confirme no site pelo link a seguir.
+2. Se quiser presentear Catarina com uma fralda ou com um mimo, pedimos que marque o presente no site mesmo que não tenha comprado ainda, isso evita que duas pessoas que não marcaram comprem o mesmo presente.
 
-*${code}*
-
-Esperamos vocês.`;
+Seu código: ${code}
+Link do site: https://cha-de-bebe-drf.vercel.app/`;
   }
 
   return (

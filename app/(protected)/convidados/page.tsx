@@ -12,13 +12,27 @@ import { Icon } from "@/components/ui/Icon";
 import { PageIntro, QueryState } from "@/components/ui/PageIntro";
 import { useToast } from "@/components/ui/Toast";
 
+const CONFIRMATION_FILTERS = [
+  { id: "all", label: "Todos" },
+  { id: "confirmed", label: "Confirmados" },
+  { id: "unconfirmed", label: "Não confirmados" },
+] as const;
+
+type ConfirmationFilter = (typeof CONFIRMATION_FILTERS)[number]["id"];
+
 export default function GuestsPage() {
   const guests = useGuests();
   const invites = useInvites();
   const remove = useDeleteResource("guests");
   const toast = useToast();
   const [target, setTarget] = useState<Guest | null>(null);
+  const [confirmation, setConfirmation] = useState<ConfirmationFilter>("all");
   const inviteName = new Map((invites.data ?? []).map((invite) => [invite.uuid, invite.name]));
+  const rows = (guests.data ?? []).filter((guest) => {
+    if (confirmation === "confirmed") return guest.confirmed;
+    if (confirmation === "unconfirmed") return !guest.confirmed;
+    return true;
+  });
 
   return (
     <div>
@@ -35,9 +49,25 @@ export default function GuestsPage() {
       />
       <QueryState error={guests.error} isLoading={guests.isLoading}>
         <DataTable
-          data={guests.data ?? []}
+          data={rows}
           searchPlaceholder="Buscar por nome, telefone ou categoria"
+          emptyMessage={confirmation === "all" ? "Nenhum convidado encontrado." : "Nenhum convidado com esse status."}
           getSearchText={(guest) => `${guest.name} ${guest.phone ?? ""} ${labelOf(CATEGORY_OPTIONS, guest.category)} ${inviteName.get(guest.invite) ?? ""}`}
+          toolbar={
+            <div className="flex flex-wrap gap-1 rounded-full bg-surface-container-low p-1" role="group" aria-label="Filtrar por confirmação">
+              {CONFIRMATION_FILTERS.map((option) => (
+                <button
+                  key={option.id}
+                  className={`rounded-full px-4 py-2 font-label-sm text-label-sm ${confirmation === option.id ? "bg-primary text-on-primary" : "text-on-surface-variant hover:text-on-surface"}`}
+                  type="button"
+                  aria-pressed={confirmation === option.id}
+                  onClick={() => setConfirmation(option.id)}
+                >
+                  {option.label}
+                </button>
+              ))}
+            </div>
+          }
           columns={[
             { key: "name", header: "Nome", render: (guest) => <span className="font-semibold">{guest.name}</span> },
             { key: "phone", header: "Telefone", render: (guest) => guest.phone || "—" },

@@ -18,12 +18,14 @@ export function DataTable<T>({
   getSearchText,
   searchPlaceholder,
   emptyMessage = "Nenhum registro encontrado.",
+  toolbar,
 }: {
   data: T[];
   columns: Column<T>[];
   getSearchText: (row: T) => string;
   searchPlaceholder: string;
   emptyMessage?: string;
+  toolbar?: React.ReactNode;
 }) {
   const [search, setSearch] = useState("");
   const [page, setPage] = useState(1);
@@ -46,8 +48,8 @@ export function DataTable<T>({
 
   return (
     <div>
-      <div className="mb-6 flex items-center rounded-2xl bg-surface-container-lowest p-4 shadow-[0_4px_20px_rgba(216,164,169,0.08)]">
-        <div className="relative w-full">
+      <div className="mb-6 flex flex-col gap-3 rounded-2xl bg-surface-container-lowest p-4 shadow-[0_4px_20px_rgba(216,164,169,0.08)] sm:flex-row sm:items-center">
+        <div className="relative min-w-0 flex-1">
           <Icon name="search" className="absolute left-4 top-1/2 -translate-y-1/2 text-[20px] text-tertiary" />
           <input
             className="h-12 w-full rounded-full bg-surface-container-low pl-11 pr-4 font-body-sm text-body-sm text-on-surface outline-none ring-primary-container placeholder:text-outline focus:bg-surface-container-lowest focus:ring-2"
@@ -56,6 +58,7 @@ export function DataTable<T>({
             onChange={(event) => updateSearch(event.target.value)}
           />
         </div>
+        {toolbar}
       </div>
       <div className="overflow-hidden rounded-2xl bg-surface-container-lowest shadow-[0_8px_32px_rgba(216,164,169,0.12)]">
         <div className="overflow-x-auto">
